@@ -2,5 +2,11 @@
     "files.associations": {
         "*.rmd": "markdown",
         "lab.h": "c"
+    },
+    "chat.tools.terminal.autoApprove": {
+        "/^python3 - <<'PY'\nprint\\(hex\\(38891\\), hex\\(38859\\)\\)\nPY$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
     }
 }
