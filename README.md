@@ -5,12 +5,11 @@
 - Class: CS425-001
 
 ## Known Bugs or Issues
-
-TODO: Are there any known issues?
+n/a
 
 ## Experience
 
-TODO: Describe your experience with the project (struggles, breakthroughs, etc.).
+The project was straightforward after rereading the project specs a few times.
 
 ## Wireshark
 
