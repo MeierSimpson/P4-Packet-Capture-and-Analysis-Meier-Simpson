@@ -25,6 +25,16 @@ static uint8_t *read_file(const char *path, size_t *size) {
     fclose(file); *size=(size_t)length; return data;
 }
 
+static size_t normalize_line_endings(void *buffer, size_t length) {
+    uint8_t *bytes=buffer;
+    size_t normalized_length=0;
+    for(size_t i=0;i<length;i++){
+        if(bytes[i]=='\r'&&i+1<length&&bytes[i+1]=='\n')continue;
+        bytes[normalized_length++]=bytes[i];
+    }
+    return normalized_length;
+}
+
 static void make_pcap_header(uint8_t header[24], int big_endian) {
     memset(header,0,24);
     if(big_endian){
@@ -101,6 +111,21 @@ void test_pcap_reader_byte_orders(void) {
     TEST_ASSERT_EQUAL(PCAP_OK,pcap_reader_init(&reader,big,24));TEST_ASSERT_EQUAL_INT(0,reader.little_endian);
 }
 
+void test_pcap_reader_header_validation(void) {
+    uint8_t header[24];PcapReader reader;
+    memset(header,0,sizeof(header));
+    TEST_ASSERT_EQUAL(PCAP_ERROR_BAD_MAGIC,pcap_reader_init(&reader,header,sizeof(header)));
+
+    make_pcap_header(header,0);header[4]=3;
+    TEST_ASSERT_EQUAL(PCAP_ERROR_BAD_VERSION,pcap_reader_init(&reader,header,sizeof(header)));
+
+    make_pcap_header(header,0);header[6]=3;
+    TEST_ASSERT_EQUAL(PCAP_ERROR_BAD_VERSION,pcap_reader_init(&reader,header,sizeof(header)));
+
+    make_pcap_header(header,0);header[20]=0;
+    TEST_ASSERT_EQUAL(PCAP_ERROR_BAD_LINKTYPE,pcap_reader_init(&reader,header,sizeof(header)));
+}
+
 void test_pcap_reader_cutoffs(void) {
     uint8_t data[7]={0};PcapReader reader;
     TEST_ASSERT_EQUAL(PCAP_ERROR_SHORT_HEADER,pcap_reader_init(&reader,data,7));
@@ -111,6 +136,20 @@ void test_pcap_reader_cutoffs(void) {
     PcapStatus status=pcap_reader_init(&reader,record,40);TEST_ASSERT_EQUAL(PCAP_OK,status);
     PcapRecord parsed_record;
     TEST_ASSERT_EQUAL(PCAP_ERROR_SHORT_RECORD_DATA,pcap_reader_next(&reader,&parsed_record));
+
+    uint8_t partial_record[24+PCAP_RECORD_HEADER_SIZE-1]={0};
+    make_pcap_header(partial_record,0);
+    TEST_ASSERT_EQUAL(PCAP_OK,pcap_reader_init(&reader,partial_record,sizeof(partial_record)));
+    TEST_ASSERT_EQUAL(PCAP_ERROR_SHORT_RECORD_HEADER,pcap_reader_next(&reader,&parsed_record));
+}
+
+void test_pcap_next_record(void) {
+    uint8_t data[24+PCAP_RECORD_HEADER_SIZE]={0};
+    make_pcap_header(data,0);
+    PcapReader reader;PcapRecord record;
+    TEST_ASSERT_EQUAL(PCAP_OK,pcap_reader_init(&reader,data,sizeof(data)));
+    TEST_ASSERT_EQUAL(PCAP_OK,pcap_next_record(&reader,&record));
+    TEST_ASSERT_EQUAL_UINT32(0,record.captured_length);
 }
 
 void test_pcap_reader_pcapng_and_record_errors(void) {
@@ -165,7 +204,10 @@ void test_capture_reports(void) {
     TEST_ASSERT_EQUAL(PCAP_OK,report_capture(data,size,output,0));rewind(output);
     char actual[4096]={0};fread(actual,1,sizeof(actual)-1,output);
     uint8_t *expected;size_t expected_size;expected=read_file("p4-captures/malformed.txt",&expected_size);
-    TEST_ASSERT_NOT_NULL(expected);TEST_ASSERT_EQUAL_size_t(expected_size,strlen(actual));
+    TEST_ASSERT_NOT_NULL(expected);
+    expected_size=normalize_line_endings(expected,expected_size);
+    size_t actual_size=normalize_line_endings(actual,strlen(actual));
+    TEST_ASSERT_EQUAL_size_t(expected_size,actual_size);
     TEST_ASSERT_EQUAL_MEMORY(expected,actual,expected_size);free(expected);fclose(output);free(data);
 }
 
@@ -185,7 +227,8 @@ int main(void) {
     RUN_TEST(test_get_greeting);RUN_TEST(test_ethernet_parser);
     RUN_TEST(test_arp_parser_malformed_cases);RUN_TEST(test_ipv4_parser_malformed_cases);
     RUN_TEST(test_tcp_udp_parsers);RUN_TEST(test_formatting);RUN_TEST(test_internet_checksum);
-    RUN_TEST(test_pcap_reader_byte_orders);RUN_TEST(test_pcap_reader_cutoffs);
+    RUN_TEST(test_pcap_reader_byte_orders);RUN_TEST(test_pcap_reader_header_validation);
+    RUN_TEST(test_pcap_reader_cutoffs);RUN_TEST(test_pcap_next_record);
     RUN_TEST(test_pcap_reader_pcapng_and_record_errors);RUN_TEST(test_ipv4_options_transport_offset);
     RUN_TEST(test_padding_payload_and_snaplen);RUN_TEST(test_flow_reverse_direction);
     RUN_TEST(test_capture_reports);RUN_TEST(test_capture_fixtures);

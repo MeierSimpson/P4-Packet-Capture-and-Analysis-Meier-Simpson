@@ -1,0 +1,203 @@
+No.     Time           Delta          Source                Destination           Protocol Length Info
+      1 0.000000                      0.0.0.0               255.255.255.255       DHCP     342    DHCP Discover - Transaction ID 0x3903f326
+
+Frame 1: Packet, 342 bytes on wire (2736 bits), 342 bytes captured (2736 bits)
+Ethernet II, Src: Xensource_1a:2b:3c (00:16:3e:1a:2b:3c), Dst: Broadcast (ff:ff:ff:ff:ff:ff)
+Internet Protocol Version 4, Src: 0.0.0.0, Dst: 255.255.255.255
+User Datagram Protocol, Src Port: 68, Dst Port: 67
+Dynamic Host Configuration Protocol (Discover)
+
+No.     Time           Delta          Source                Destination           Protocol Length Info
+      2 0.001012       0.001012       68.85.2.1             255.255.255.255       DHCP     342    DHCP Offer    - Transaction ID 0x3903f326
+
+Frame 2: Packet, 342 bytes on wire (2736 bits), 342 bytes captured (2736 bits)
+Ethernet II, Src: LiteonTechno_4d:5e:6f (00:22:5f:4d:5e:6f), Dst: Broadcast (ff:ff:ff:ff:ff:ff)
+Internet Protocol Version 4, Src: 68.85.2.1, Dst: 255.255.255.255
+User Datagram Protocol, Src Port: 67, Dst Port: 68
+Dynamic Host Configuration Protocol (Offer)
+
+No.     Time           Delta          Source                Destination           Protocol Length Info
+      3 0.002087       0.001075       0.0.0.0               255.255.255.255       DHCP     342    DHCP Request  - Transaction ID 0x3903f326
+
+Frame 3: Packet, 342 bytes on wire (2736 bits), 342 bytes captured (2736 bits)
+Ethernet II, Src: Xensource_1a:2b:3c (00:16:3e:1a:2b:3c), Dst: Broadcast (ff:ff:ff:ff:ff:ff)
+Internet Protocol Version 4, Src: 0.0.0.0, Dst: 255.255.255.255
+User Datagram Protocol, Src Port: 68, Dst Port: 67
+Dynamic Host Configuration Protocol (Request)
+
+No.     Time           Delta          Source                Destination           Protocol Length Info
+      4 0.003164       0.001077       68.85.2.1             255.255.255.255       DHCP     342    DHCP ACK      - Transaction ID 0x3903f326
+
+Frame 4: Packet, 342 bytes on wire (2736 bits), 342 bytes captured (2736 bits)
+Ethernet II, Src: LiteonTechno_4d:5e:6f (00:22:5f:4d:5e:6f), Dst: Broadcast (ff:ff:ff:ff:ff:ff)
+Internet Protocol Version 4, Src: 68.85.2.1, Dst: 255.255.255.255
+User Datagram Protocol, Src Port: 67, Dst Port: 68
+Dynamic Host Configuration Protocol (ACK)
+
+No.     Time           Delta          Source                Destination           Protocol Length Info
+      5 0.015433       0.012269       fe80::216:3eff:fe1a:2b3c ff02::2               ICMPv6   70     Router Solicitation from 00:16:3e:1a:2b:3c
+
+Frame 5: Packet, 70 bytes on wire (560 bits), 70 bytes captured (560 bits)
+Ethernet II, Src: Xensource_1a:2b:3c (00:16:3e:1a:2b:3c), Dst: IPv6mcast_02 (33:33:00:00:00:02)
+Internet Protocol Version 6, Src: fe80::216:3eff:fe1a:2b3c, Dst: ff02::2
+Internet Control Message Protocol v6
+
+No.     Time           Delta          Source                Destination           Protocol Length Info
+      6 0.020550       0.005117       Xensource_1a:2b:3c    Broadcast             ARP      42     Who has 68.85.2.1? Tell 68.85.2.101
+
+Frame 6: Packet, 42 bytes on wire (336 bits), 42 bytes captured (336 bits)
+Ethernet II, Src: Xensource_1a:2b:3c (00:16:3e:1a:2b:3c), Dst: Broadcast (ff:ff:ff:ff:ff:ff)
+Address Resolution Protocol (request)
+
+No.     Time           Delta          Source                Destination           Protocol Length Info
+      7 0.021101       0.000551       LiteonTechno_4d:5e:6f Xensource_1a:2b:3c    ARP      60     68.85.2.1 is at 00:22:5f:4d:5e:6f
+
+Frame 7: Packet, 60 bytes on wire (480 bits), 60 bytes captured (480 bits)
+Ethernet II, Src: LiteonTechno_4d:5e:6f (00:22:5f:4d:5e:6f), Dst: Xensource_1a:2b:3c (00:16:3e:1a:2b:3c)
+Address Resolution Protocol (reply)
+
+No.     Time           Delta          Source                Destination           Protocol Length Info
+      8 0.021540       0.000439       68.85.2.101           68.87.71.226          DNS      74     Standard query 0x6b2f A www.google.com
+
+Frame 8: Packet, 74 bytes on wire (592 bits), 74 bytes captured (592 bits)
+Ethernet II, Src: Xensource_1a:2b:3c (00:16:3e:1a:2b:3c), Dst: LiteonTechno_4d:5e:6f (00:22:5f:4d:5e:6f)
+Internet Protocol Version 4, Src: 68.85.2.101, Dst: 68.87.71.226
+User Datagram Protocol, Src Port: 51334, Dst Port: 53
+Domain Name System (query)
+
+No.     Time           Delta          Source                Destination           Protocol Length Info
+      9 0.039876       0.018336       68.87.71.226          68.85.2.101           DNS      90     Standard query response 0x6b2f A www.google.com A 64.233.169.105
+
+Frame 9: Packet, 90 bytes on wire (720 bits), 90 bytes captured (720 bits)
+Ethernet II, Src: LiteonTechno_4d:5e:6f (00:22:5f:4d:5e:6f), Dst: Xensource_1a:2b:3c (00:16:3e:1a:2b:3c)
+Internet Protocol Version 4, Src: 68.87.71.226, Dst: 68.85.2.101
+User Datagram Protocol, Src Port: 53, Dst Port: 51334
+Domain Name System (response)
+
+No.     Time           Delta          Source                Destination           Protocol Length Info
+     10 0.040210       0.000334       68.85.2.101           64.233.169.105        TCP      66     49152 → 80 [SYN] Seq=3127851020 Win=64240 Len=0 MSS=1460 WS=128 SACK_PERM
+
+Frame 10: Packet, 66 bytes on wire (528 bits), 66 bytes captured (528 bits)
+Ethernet II, Src: Xensource_1a:2b:3c (00:16:3e:1a:2b:3c), Dst: LiteonTechno_4d:5e:6f (00:22:5f:4d:5e:6f)
+Internet Protocol Version 4, Src: 68.85.2.101, Dst: 64.233.169.105
+Transmission Control Protocol, Src Port: 49152, Dst Port: 80, Seq: 3127851020, Len: 0
+
+No.     Time           Delta          Source                Destination           Protocol Length Info
+     11 0.068433       0.028223       64.233.169.105        68.85.2.101           TCP      66     80 → 49152 [SYN, ACK] Seq=2215467233 Ack=3127851021 Win=1050 Len=0 MSS=1460 SACK_PERM WS=256
+
+Frame 11: Packet, 66 bytes on wire (528 bits), 66 bytes captured (528 bits)
+Ethernet II, Src: LiteonTechno_4d:5e:6f (00:22:5f:4d:5e:6f), Dst: Xensource_1a:2b:3c (00:16:3e:1a:2b:3c)
+Internet Protocol Version 4, Src: 64.233.169.105, Dst: 68.85.2.101
+Transmission Control Protocol, Src Port: 80, Dst Port: 49152, Seq: 2215467233, Ack: 3127851021, Len: 0
+
+No.     Time           Delta          Source                Destination           Protocol Length Info
+     12 0.068512       0.000079       68.85.2.101           64.233.169.105        TCP      54     49152 → 80 [ACK] Seq=3127851021 Ack=2215467234 Win=64256 Len=0
+
+Frame 12: Packet, 54 bytes on wire (432 bits), 54 bytes captured (432 bits)
+Ethernet II, Src: Xensource_1a:2b:3c (00:16:3e:1a:2b:3c), Dst: LiteonTechno_4d:5e:6f (00:22:5f:4d:5e:6f)
+Internet Protocol Version 4, Src: 68.85.2.101, Dst: 64.233.169.105
+Transmission Control Protocol, Src Port: 49152, Dst Port: 80, Seq: 3127851021, Ack: 2215467234, Len: 0
+
+No.     Time           Delta          Source                Destination           Protocol Length Info
+     13 0.068790       0.000278       68.85.2.101           64.233.169.105        HTTP     131    GET / HTTP/1.1 
+
+Frame 13: Packet, 131 bytes on wire (1048 bits), 131 bytes captured (1048 bits)
+Ethernet II, Src: Xensource_1a:2b:3c (00:16:3e:1a:2b:3c), Dst: LiteonTechno_4d:5e:6f (00:22:5f:4d:5e:6f)
+Internet Protocol Version 4, Src: 68.85.2.101, Dst: 64.233.169.105
+Transmission Control Protocol, Src Port: 49152, Dst Port: 80, Seq: 3127851021, Ack: 2215467234, Len: 77
+Hypertext Transfer Protocol
+
+No.     Time           Delta          Source                Destination           Protocol Length Info
+     14 0.096120       0.027330       64.233.169.105        68.85.2.101           TCP      60     80 → 49152 [ACK] Seq=2215467234 Ack=3127851098 Win=268800 Len=0
+
+Frame 14: Packet, 60 bytes on wire (480 bits), 60 bytes captured (480 bits)
+Ethernet II, Src: LiteonTechno_4d:5e:6f (00:22:5f:4d:5e:6f), Dst: Xensource_1a:2b:3c (00:16:3e:1a:2b:3c)
+Internet Protocol Version 4, Src: 64.233.169.105, Dst: 68.85.2.101
+Transmission Control Protocol, Src Port: 80, Dst Port: 49152, Seq: 2215467234, Ack: 3127851098, Len: 0
+
+No.     Time           Delta          Source                Destination           Protocol Length Info
+     15 0.097004       0.000884       64.233.169.105        68.85.2.101           HTTP     1514   HTTP/1.1 200 OK  (text/html)
+
+Frame 15: Packet, 1514 bytes on wire (12112 bits), 1514 bytes captured (12112 bits)
+Ethernet II, Src: LiteonTechno_4d:5e:6f (00:22:5f:4d:5e:6f), Dst: Xensource_1a:2b:3c (00:16:3e:1a:2b:3c)
+Internet Protocol Version 4, Src: 64.233.169.105, Dst: 68.85.2.101
+Transmission Control Protocol, Src Port: 80, Dst Port: 49152, Seq: 2215467234, Ack: 3127851098, Len: 1460
+Hypertext Transfer Protocol
+Line-based text data: text/html (1 lines)
+
+No.     Time           Delta          Source                Destination           Protocol Length Info
+     16 0.097391       0.000387       64.233.169.105        68.85.2.101           HTTP     710    Continuation
+
+Frame 16: Packet, 710 bytes on wire (5680 bits), 710 bytes captured (5680 bits)
+Ethernet II, Src: LiteonTechno_4d:5e:6f (00:22:5f:4d:5e:6f), Dst: Xensource_1a:2b:3c (00:16:3e:1a:2b:3c)
+Internet Protocol Version 4, Src: 64.233.169.105, Dst: 68.85.2.101
+Transmission Control Protocol, Src Port: 80, Dst Port: 49152, Seq: 2215468694, Ack: 3127851098, Len: 656
+Hypertext Transfer Protocol
+
+No.     Time           Delta          Source                Destination           Protocol Length Info
+     17 0.097455       0.000064       68.85.2.101           64.233.169.105        TCP      66     [TCP Dup ACK 12#1] 49152 → 80 [ACK] Seq=3127851098 Ack=2215467234 Win=64256 Len=0 SLE=2215468694 SRE=2215469350
+
+Frame 17: Packet, 66 bytes on wire (528 bits), 66 bytes captured (528 bits)
+Ethernet II, Src: Xensource_1a:2b:3c (00:16:3e:1a:2b:3c), Dst: LiteonTechno_4d:5e:6f (00:22:5f:4d:5e:6f)
+Internet Protocol Version 4, Src: 68.85.2.101, Dst: 64.233.169.105
+Transmission Control Protocol, Src Port: 49152, Dst Port: 80, Seq: 3127851098, Ack: 2215467234, Len: 0
+
+No.     Time           Delta          Source                Destination           Protocol Length Info
+     18 0.326880       0.229425       64.233.169.105        68.85.2.101           TCP      1514   [TCP Retransmission] 80 → 49152 [ACK] Seq=2215467234 Ack=3127851098 Win=268800 Len=1460
+
+Frame 18: Packet, 1514 bytes on wire (12112 bits), 1514 bytes captured (12112 bits)
+Ethernet II, Src: LiteonTechno_4d:5e:6f (00:22:5f:4d:5e:6f), Dst: Xensource_1a:2b:3c (00:16:3e:1a:2b:3c)
+Internet Protocol Version 4, Src: 64.233.169.105, Dst: 68.85.2.101
+Transmission Control Protocol, Src Port: 80, Dst Port: 49152, Seq: 2215467234, Ack: 3127851098, Len: 1460
+
+No.     Time           Delta          Source                Destination           Protocol Length Info
+     19 0.326941       0.000061       68.85.2.101           64.233.169.105        TCP      54     49152 → 80 [ACK] Seq=3127851098 Ack=2215469350 Win=64256 Len=0
+
+Frame 19: Packet, 54 bytes on wire (432 bits), 54 bytes captured (432 bits)
+Ethernet II, Src: Xensource_1a:2b:3c (00:16:3e:1a:2b:3c), Dst: LiteonTechno_4d:5e:6f (00:22:5f:4d:5e:6f)
+Internet Protocol Version 4, Src: 68.85.2.101, Dst: 64.233.169.105
+Transmission Control Protocol, Src Port: 49152, Dst Port: 80, Seq: 3127851098, Ack: 2215469350, Len: 0
+
+No.     Time           Delta          Source                Destination           Protocol Length Info
+     20 0.330217       0.003276       68.85.2.101           64.233.169.105        TCP      54     49152 → 80 [FIN, ACK] Seq=3127851098 Ack=2215469350 Win=64256 Len=0
+
+Frame 20: Packet, 54 bytes on wire (432 bits), 54 bytes captured (432 bits)
+Ethernet II, Src: Xensource_1a:2b:3c (00:16:3e:1a:2b:3c), Dst: LiteonTechno_4d:5e:6f (00:22:5f:4d:5e:6f)
+Internet Protocol Version 4, Src: 68.85.2.101, Dst: 64.233.169.105
+Transmission Control Protocol, Src Port: 49152, Dst Port: 80, Seq: 3127851098, Ack: 2215469350, Len: 0
+
+No.     Time           Delta          Source                Destination           Protocol Length Info
+     21 0.357662       0.027445       64.233.169.105        68.85.2.101           TCP      60     80 → 49152 [FIN, ACK] Seq=2215469350 Ack=3127851099 Win=268800 Len=0
+
+Frame 21: Packet, 60 bytes on wire (480 bits), 60 bytes captured (480 bits)
+Ethernet II, Src: LiteonTechno_4d:5e:6f (00:22:5f:4d:5e:6f), Dst: Xensource_1a:2b:3c (00:16:3e:1a:2b:3c)
+Internet Protocol Version 4, Src: 64.233.169.105, Dst: 68.85.2.101
+Transmission Control Protocol, Src Port: 80, Dst Port: 49152, Seq: 2215469350, Ack: 3127851099, Len: 0
+
+No.     Time           Delta          Source                Destination           Protocol Length Info
+     22 0.357701       0.000039       68.85.2.101           64.233.169.105        TCP      54     49152 → 80 [ACK] Seq=3127851099 Ack=2215469351 Win=64256 Len=0
+
+Frame 22: Packet, 54 bytes on wire (432 bits), 54 bytes captured (432 bits)
+Ethernet II, Src: Xensource_1a:2b:3c (00:16:3e:1a:2b:3c), Dst: LiteonTechno_4d:5e:6f (00:22:5f:4d:5e:6f)
+Internet Protocol Version 4, Src: 68.85.2.101, Dst: 64.233.169.105
+Transmission Control Protocol, Src Port: 49152, Dst Port: 80, Seq: 3127851099, Ack: 2215469351, Len: 0
+
+No.     Time           Delta          Source                Destination           Protocol Length Info
+     23 1.204511       0.846810       68.85.2.101           64.233.169.105        UDP      82     41337 → 33434 Len=32
+
+Frame 23: Packet, 82 bytes on wire (656 bits), 82 bytes captured (656 bits)
+Ethernet II, Src: Xensource_1a:2b:3c (00:16:3e:1a:2b:3c), Dst: LiteonTechno_4d:5e:6f (00:22:5f:4d:5e:6f)
+Internet Protocol Version 4, Src: 68.85.2.101, Dst: 64.233.169.105
+User Datagram Protocol, Src Port: 41337, Dst Port: 33434
+Data (32 bytes)
+
+0000  40 41 42 43 44 45 46 47 48 49 4a 4b 4c 4d 4e 4f   @ABCDEFGHIJKLMNO
+0010  50 51 52 53 54 55 56 57 58 59 5a 5b 5c 5d 5e 5f   PQRSTUVWXYZ[\]^_
+
+No.     Time           Delta          Source                Destination           Protocol Length Info
+     24 1.205236       0.000725       68.85.2.1             68.85.2.101           ICMP     78     Time-to-live exceeded (Time to live exceeded in transit)
+
+Frame 24: Packet, 78 bytes on wire (624 bits), 78 bytes captured (624 bits)
+Ethernet II, Src: LiteonTechno_4d:5e:6f (00:22:5f:4d:5e:6f), Dst: Xensource_1a:2b:3c (00:16:3e:1a:2b:3c)
+Internet Protocol Version 4, Src: 68.85.2.1, Dst: 68.85.2.101
+Internet Control Message Protocol
